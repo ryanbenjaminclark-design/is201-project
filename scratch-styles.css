@@ -1,0 +1,155 @@
+/* Custom From-Scratch Stylesheet for VALORANT Page */
+
+body {
+    background-color: #0f1923; /* VALORANT dark navy-slate background */
+    color: #ece8e1; /* Off-white readable text */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Div 1: Top Navigation Bar */
+.top-nav {
+    background-color: #ff4655; /* VALORANT signature red */
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.top-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: 'Trebuchet MS', sans-serif;
+    margin-left: 20px;
+    font-size: 1.05rem;
+}
+
+.top-nav a:hover {
+    text-decoration: underline;
+    color: #0f1923;
+}
+
+/* Div 2: Hero Header Block */
+.hero-banner {
+    background-color: #1f2731;
+    border-bottom: 4px solid #ff4655;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.hero-banner h1 {
+    color: #ff4655;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', sans-serif;
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero-banner p {
+    color: #bdcdd6;
+    font-size: 1.15rem;
+    max-width: 700px;
+    margin: 0 auto 20px auto;
+}
+
+.anchor-btn {
+    display: inline-block;
+    background-color: #ff4655;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.anchor-btn:hover {
+    background-color: #d93644;
+}
+
+/* Div 3: Main Content Container */
+.main-wrapper {
+    max-width: 960px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Div 4: Styled Content Cards */
+.content-box {
+    background-color: #1b252f;
+    border-left: 5px solid #ff4655;
+    border-radius: 6px;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.content-box h2 {
+    color: #ff4655;
+    font-family: 'Trebuchet MS', sans-serif;
+    margin-top: 0;
+}
+
+.featured-img {
+    width: 100%;
+    max-width: 750px;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border: 3px solid #ff4655;
+    border-radius: 6px;
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    height: 0;
+    overflow: hidden;
+    max-width: 100%;
+    margin-top: 15px;
+    border-radius: 6px;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+ol li {
+    margin-bottom: 12px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+ul li {
+    font-weight: normal;
+    color: #d6e0e6;
+    margin-top: 5px;
+}
+
+/* Div 5: Footer */
+.page-footer {
+    background-color: #0b1219;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    border-top: 2px solid #2b3847;
+    color: #8b9bb4;
+}
+
+.page-footer a {
+    color: #ff4655;
+    text-decoration: none;
+    font-weight: bold;
+}

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VALORANT Gridshot & Raze Reflex Trainer | Web App</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0f1923;
+            color: #ece8e1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .nav-bar {
+            width: 100%;
+            background-color: #ff4655;
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+        .nav-bar a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+            color: #0f1923;
+        }
+        .app-header {
+            text-align: center;
+            margin: 20px 0 10px 0;
+        }
+        .app-header h1 {
+            margin: 0;
+            color: #ff4655;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 2rem;
+        }
+        .controls-bar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            background-color: #1b252f;
+            padding: 12px 20px;
+            border-radius: 6px;
+            border: 1px solid #2b3847;
+            margin-bottom: 14px;
+        }
+        .stat-box {
+            background-color: #0f1923;
+            padding: 8px 14px;
+            border-radius: 4px;
+            border-left: 3px solid #ff4655;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        .stat-box span {
+            color: #ff4655;
+            font-size: 1.15rem;
+            margin-left: 6px;
+        }
+        .stat-box.best-box {
+            border-left-color: #38bdf8;
+        }
+        .stat-box.best-box span {
+            color: #38bdf8;
+        }
+        select, button {
+            padding: 10px 15px;
+            font-size: 0.92rem;
+            font-weight: bold;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+        }
+        select {
+            background-color: #0f1923;
+            color: #ece8e1;
+            border: 1px solid #ff4655;
+        }
+        button {
+            background-color: #ff4655;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        button:hover {
+            background-color: #d93644;
+        }
+        #arena {
+            width: 820px;
+            max-width: 94vw;
+            height: 460px;
+            background: radial-gradient(circle at center, #1f2d3a 0%, #0d151d 100%);
+            border: 3px solid #ff4655;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            cursor: crosshair;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+        .target {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffb703, #fb8500 55%, #ff4655);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 16px rgba(251, 133, 0, 0.85);
+            transform: translate(-50%, -50%);
+            transition: transform 0.05s ease-out;
+        }
+        .target:active {
+            transform: translate(-50%, -50%) scale(0.82);
+        }
+        .overlay-msg {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(15, 25, 35, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 10;
+        }
+        .overlay-msg h2 {
+            color: #ff4655;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        .rank-badge {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #38bdf8;
+            margin: 10px 0 18px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-bar">
+        <div>VALORANT RANGE // RAZE AIM LAB</div>
+        <div>
+            <a href="scratch.html">← Back to VALORANT Scratch Page</a>
+            <a href="index.html">Professional Résumé</a>
+        </div>
+    </div>
+
+    <div class="app-header">
+        <h1>Gridshot &amp; Raze Reflex Trainer</h1>
+        <p style="margin: 4px 0 0 0; color: #bdcdd6;">Pop the Raze Satchel Orbs as fast as possible—listen for the headshot dink and build your streak!</p>
+    </div>
+
+    <div class="controls-bar">
+        <div class="stat-box">Score:<span id="score">0</span></div>
+        <div class="stat-box best-box">Best:<span id="highScore">0</span></div>
+        <div class="stat-box">Time:<span id="timer">30</span>s</div>
+        <div class="stat-box">Acc:<span id="accuracy">100%</span></div>
+        <div class="stat-box">Streak:<span id="streak">0</span></div>
+
+        <select id="modeSelect">
+            <option value="30" selected>Standard Warmup (30s)</option>
+            <option value="15">Raze Satchel Blitz (15s)</option>
+        </select>
+
+        <select id="difficulty">
+            <option value="52">Silver / Gold (Standard Orbs)</option>
+            <option value="38" selected>Platinum / Diamond (Medium Orbs)</option>
+            <option value="26">Immortal / Radiant (Headshot Microflicks)</option>
+        </select>
+
+        <button type="button" id="topStartBtn">Start Round</button>
+    </div>
+
+    <div id="arena">
+        <div class="overlay-msg" id="overlay">
+            <h2 id="overlayTitle">READY FOR RANGE WARMUP?</h2>
+            <p id="overlayDesc" style="max-width: 500px; color: #d6e0e6;">Choose your round mode and orb size above, then hit <strong>Start Drill</strong>. Keep 3 targets active at once—missing a shot resets your streak!</p>
+            <div class="rank-badge" id="rankResult"></div>
+            <button type="button" id="overlayStartBtn">Start Drill</button>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        let highScore = 0;
+        let shotsFired = 0;
+        let hits = 0;
+        let streak = 0;
+        let bestStreak = 0;
+        let timeLeft = 30;
+        let gameActive = false;
+        let timerInterval = null;
+        let audioCtx = null;
+
+        const arena = document.getElementById('arena');
+        const scoreEl = document.getElementById('score');
+        const highScoreEl = document.getElementById('highScore');
+        const timerEl = document.getElementById('timer');
+        const accEl = document.getElementById('accuracy');
+        const streakEl = document.getElementById('streak');
+        const overlay = document.getElementById('overlay');
+        const overlayTitle = document.getElementById('overlayTitle');
+        const overlayDesc = document.getElementById('overlayDesc');
+        const rankResult = document.getElementById('rankResult');
+
+        // Synthesize crisp VALORANT-style headshot dink sound
+        function playHeadshotSound() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(1180, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(620, audioCtx.currentTime + 0.08);
+
+                gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.09);
+            } catch (err) {
+                // Ignore if audio context is blocked
+            }
+        }
+
+        function startGame() {
+            const selectedDuration = parseInt(document.getElementById('modeSelect').value, 10);
+            score = 0;
+            shotsFired = 0;
+            hits = 0;
+            streak = 0;
+            bestStreak = 0;
+            timeLeft = selectedDuration;
+            gameActive = true;
+
+            timerEl.textContent = timeLeft;
+            updateHUD();
+            overlay.style.display = 'none';
+            clearTargets();
+
+            // Spawn 3 active targets simultaneously
+            for (let i = 0; i < 3; i++) {
+                spawnTarget();
+            }
+
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function clearTargets() {
+            const existing = arena.querySelectorAll('.target');
+            existing.forEach(t => t.remove());
+        }
+
+        function spawnTarget() {
+            if (!gameActive) return;
+            const size = parseInt(document.getElementById('difficulty').value, 10);
+            const padding = size + 12;
+            const maxX = arena.clientWidth - padding;
+            const maxY = arena.clientHeight - padding;
+
+            const randomX = Math.floor(Math.random() * (maxX - padding)) + padding;
+            const randomY = Math.floor(Math.random() * (maxY - padding)) + padding;
+
+            const orb = document.createElement('div');
+            orb.classList.add('target');
+            orb.style.width = size + 'px';
+            orb.style.height = size + 'px';
+            orb.style.left = randomX + 'px';
+            orb.style.top = randomY + 'px';
+
+            orb.addEventListener('mousedown', function(e) {
+                e.stopPropagation();
+                if (!gameActive) return;
+                playHeadshotSound();
+                shotsFired++;
+                hits++;
+                streak++;
+                if (streak > bestStreak) bestStreak = streak;
+                score += 100 + (streak * 5);
+                if (score > highScore) {
+                    highScore = score;
+                    highScoreEl.textContent = highScore;
+                }
+                updateHUD();
+                orb.remove();
+                spawnTarget();
+            });
+
+            arena.appendChild(orb);
+        }
+
+        // Register miss only when clicking empty arena space during active game
+        arena.addEventListener('mousedown', function(e) {
+            if (!gameActive) return;
+            if (e.target.id === 'arena') {
+                shotsFired++;
+                streak = 0;
+                score = Math.max(0, score - 50);
+                updateHUD();
+            }
+        });
+
+        document.getElementById('topStartBtn').addEventListener('click', startGame);
+        document.getElementById('overlayStartBtn').addEventListener('click', startGame);
+
+        function updateHUD() {
+            scoreEl.textContent = score;
+            streakEl.textContent = streak;
+            const acc = shotsFired === 0 ? 100 : Math.round((hits / shotsFired) * 100);
+            accEl.textContent = acc + '%';
+        }
+
+        function getRankRating(finalScore, accuracy, duration) {
+            const scaledScore = duration === 15 ? finalScore * 2 : finalScore;
+            if (scaledScore >= 4200 && accuracy >= 85) return "Estimated Rank: RADIANT / IMMORTAL 🔥";
+            if (scaledScore >= 3000 && accuracy >= 75) return "Estimated Rank: ASCENDANT / DIAMOND 💎";
+            if (scaledScore >= 1800) return "Estimated Rank: PLATINUM / GOLD ⚡";
+            return "Estimated Rank: SILVER / BRONZE 🎯";
+        }
+
+        function endGame() {
+            gameActive = false;
+            clearInterval(timerInterval);
+            clearTargets();
+            const duration = parseInt(document.getElementById('modeSelect').value, 10);
+            const acc = shotsFired === 0 ? 100 : Math.round((hits / shotsFired) * 100);
+
+            overlayTitle.textContent = "ROUND COMPLETE!";
+            overlayDesc.innerHTML = `Final Score: <strong>${score}</strong> | Targets Hit: <strong>${hits}</strong> | Accuracy: <strong>${acc}%</strong> | Best Streak: <strong>${bestStreak}</strong>`;
+            rankResult.textContent = getRankRating(score, acc, duration);
+            overlay.style.display = 'flex';
+        }
+    </script>
+
+</body>
+</html>
