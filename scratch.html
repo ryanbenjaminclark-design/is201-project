@@ -24,8 +24,8 @@
         <a href="#tableau-stats" class="anchor-btn">Jump to Live Tableau Agent Stats ↓</a>
     </div>
 
-    <!-- Div 3: Main Page Wrapper -->
-    <div class="main-wrapper" style="max-width: 1280px;">
+    <!-- Div 3: Main Page Wrapper (Standard Size for Content) -->
+    <div class="main-wrapper">
 
         <!-- Div 4a: Nested Lists Section -->
         <div class="content-box">
@@ -72,7 +72,10 @@
             </div>
         </div>
 
-        <!-- Div 4d: Live Interactive Tableau Visualization -->
+    </div>
+
+    <!-- Div 4d: Full-Width Section Just for Live Interactive Tableau Visualization -->
+    <div style="max-width: 1420px; margin: 0 auto 40px auto; padding: 0 20px;">
         <div class="content-box" id="tableau-stats" style="overflow-x: auto;">
             <h2>Interactive VALORANT Walkthrough &amp; Data (Tableau)</h2>
             <p>Explore this live, interactive VALORANT visualization below—click through Agents, Maps, Weapons, Game Modes, and Ranks:</p>
@@ -103,13 +106,12 @@
                 var divElement = document.getElementById('viz1797452405001');
                 var vizElement = divElement.getElementsByTagName('object')[0];
                 vizElement.style.width = '100%';
-                vizElement.style.height = '1200px';
+                vizElement.style.height = '1350px';
                 var scriptElement = document.createElement('script');
                 scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
                 vizElement.parentNode.insertBefore(scriptElement, vizElement);
             </script>
         </div>
-
     </div>
 
     <!-- Div 5: Footer with Anchor Back to Top -->
